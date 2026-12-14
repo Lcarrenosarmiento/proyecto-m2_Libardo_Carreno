@@ -30,6 +30,32 @@ Los scripts SQL se encuentran en `Desarrollo/src/db/`:
 
 Se verificó la inserción de 3 autores, 5 publicaciones y 4 comentarios.
 
+## Configuración del servidor
+
+Se configuró el servidor con Express y dotenv para el manejo de variables de entorno.
+
+Para iniciar el servidor:
+
+```bash
+cd Desarrollo
+npm install
+npm run dev
+```
+
+El servidor funciona en http://localhost:3000.
+
+## Conexión con PostgreSQL
+
+Se utilizó la librería pg y Pool para establecer la conexión con la base de datos.
+
+Las variables de conexión se configuran en el archivo .env, tomando como referencia el archivo .env.example.
+
+Para comprobar la conexión:
+
+```bash
+node src/db/test-connection.js
+```
+
 ## Evidencias
 
 ### Verificación del entorno
@@ -43,3 +69,15 @@ Se verificó la inserción de 3 autores, 5 publicaciones y 4 comentarios.
 ### Consulta de publicaciones y autores
 
 ![Consulta JOIN](Documentacion/03_Consulta_publicaciones_autores.png)
+
+### Repositorio en GitHub
+
+![GitHub](Documentacion/04_Repositorio_GitHub.png)
+
+### Servidor Express
+
+![Express](Documentacion/05_Servidor_Express.png)
+
+### Conexión con PostgreSQL
+
+![PostgreSQL](Documentacion/06_Conexion_PostgreSQL.png)
