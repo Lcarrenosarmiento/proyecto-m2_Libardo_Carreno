@@ -1,21 +1,25 @@
 const authorsService = require('../services/authorsService');
 
-async function getAuthors(req, res) {
+const {
+    isValidId,
+    isValidText,
+    isValidEmail
+} = require('../utils/validators');
+
+async function getAuthors(req, res, next) {
     try {
         const authors = await authorsService.getAuthors();
         res.status(200).json(authors);
     } catch (error) {
-        res.status(500).json({
-            message: 'Error al consultar autores'
-        });
+        next(error);
     }
 }
 
-async function getAuthorById(req, res) {
+async function getAuthorById(req, res, next) {
     try {
         const id = Number(req.params.id);
 
-        if (!Number.isInteger(id) || id <= 0) {
+        if (!isValidId(id)) {
             return res.status(400).json({
                 message: 'ID invalido'
             });
@@ -31,59 +35,78 @@ async function getAuthorById(req, res) {
 
         res.status(200).json(author);
     } catch (error) {
-        res.status(500).json({
-            message: 'Error al consultar autor'
-        });
+        next(error);
     }
 }
 
-async function createAuthor(req, res) {
+async function createAuthor(req, res, next) {
     try {
         const { name, email, bio } = req.body || {};
 
-        if (!name || !email) {
+        if (!isValidText(name, 100)) {
             return res.status(400).json({
-                message: 'El nombre y el correo son obligatorios'
+                message: 'El nombre es obligatorio y debe tener maximo 100 caracteres'
+            });
+        }
+
+        if (!isValidEmail(email)) {
+            return res.status(400).json({
+                message: 'Correo electronico invalido'
+            });
+        }
+
+        if (bio !== undefined && bio !== null && typeof bio !== 'string') {
+            return res.status(400).json({
+                message: 'La biografia debe ser un texto'
             });
         }
 
         const author = await authorsService.createAuthor(
-            name, email, bio
+            name.trim(),
+            email.trim(),
+            bio == null ? null : bio.trim()
         );
 
         res.status(201).json(author);
     } catch (error) {
-        if (error.code === '23505') {
-            return res.status(409).json({
-                message: 'El correo ya existe'
-            });
-        }
-
-        res.status(500).json({
-            message: 'Error al crear autor'
-        });
+        next(error);
     }
 }
 
-async function updateAuthor(req, res) {
+async function updateAuthor(req, res, next) {
     try {
         const id = Number(req.params.id);
         const { name, email, bio } = req.body || {};
 
-        if (!Number.isInteger(id) || id <= 0) {
+        if (!isValidId(id)) {
             return res.status(400).json({
                 message: 'ID invalido'
             });
         }
 
-        if (!name || !email) {
+        if (!isValidText(name, 100)) {
             return res.status(400).json({
-                message: 'El nombre y el correo son obligatorios'
+                message: 'El nombre es obligatorio y debe tener maximo 100 caracteres'
+            });
+        }
+
+        if (!isValidEmail(email)) {
+            return res.status(400).json({
+                message: 'Correo electronico invalido'
+            });
+        }
+
+        if (bio !== undefined && bio !== null && typeof bio !== 'string') {
+            return res.status(400).json({
+                message: 'La biografia debe ser un texto'
             });
         }
 
         const author = await authorsService.updateAuthor(
-            id, name, email, bio
+            id,
+            name.trim(),
+            email.trim(),
+            bio == null ? null : bio.trim()
         );
 
         if (!author) {
@@ -94,23 +117,15 @@ async function updateAuthor(req, res) {
 
         res.status(200).json(author);
     } catch (error) {
-        if (error.code === '23505') {
-            return res.status(409).json({
-                message: 'El correo ya existe'
-            });
-        }
-
-        res.status(500).json({
-            message: 'Error al actualizar autor'
-        });
+        next(error);
     }
 }
 
-async function deleteAuthor(req, res) {
+async function deleteAuthor(req, res, next) {
     try {
         const id = Number(req.params.id);
 
-        if (!Number.isInteger(id) || id <= 0) {
+        if (!isValidId(id)) {
             return res.status(400).json({
                 message: 'ID invalido'
             });
@@ -126,9 +141,7 @@ async function deleteAuthor(req, res) {
 
         res.status(204).send();
     } catch (error) {
-        res.status(500).json({
-            message: 'Error al eliminar autor'
-        });
+        next(error);
     }
 }
 

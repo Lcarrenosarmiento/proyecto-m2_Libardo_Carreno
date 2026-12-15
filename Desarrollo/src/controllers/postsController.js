@@ -1,22 +1,26 @@
 const postsService = require('../services/postsService');
 const authorsService = require('../services/authorsService');
 
-async function getPosts(req, res) {
+const {
+    isValidId,
+    isValidText,
+    isValidBoolean
+} = require('../utils/validators');
+
+async function getPosts(req, res, next) {
     try {
         const posts = await postsService.getPosts();
         res.status(200).json(posts);
     } catch (error) {
-        res.status(500).json({
-            message: 'Error al consultar publicaciones'
-        });
+        next(error);
     }
 }
 
-async function getPostById(req, res) {
+async function getPostById(req, res, next) {
     try {
         const id = Number(req.params.id);
 
-        if (!Number.isInteger(id) || id <= 0) {
+        if (!isValidId(id)) {
             return res.status(400).json({
                 message: 'ID invalido'
             });
@@ -32,29 +36,38 @@ async function getPostById(req, res) {
 
         res.status(200).json(post);
     } catch (error) {
-        res.status(500).json({
-            message: 'Error al consultar publicacion'
-        });
+        next(error);
     }
 }
 
-async function createPost(req, res) {
+async function createPost(req, res, next) {
     try {
-        const { title, content, author_id, published = false } = req.body || {};
+        const {
+            title,
+            content,
+            author_id,
+            published = false
+        } = req.body || {};
 
-        if (!title || !content || !author_id) {
+        if (!isValidText(title, 200)) {
             return res.status(400).json({
-                message: 'El titulo, contenido y autor son obligatorios'
+                message: 'El titulo es obligatorio y debe tener maximo 200 caracteres'
             });
         }
 
-        if (!Number.isInteger(author_id) || author_id <= 0) {
+        if (!isValidText(content)) {
+            return res.status(400).json({
+                message: 'El contenido es obligatorio'
+            });
+        }
+
+        if (!isValidId(author_id)) {
             return res.status(400).json({
                 message: 'ID del autor invalido'
             });
         }
 
-        if (typeof published !== 'boolean') {
+        if (!isValidBoolean(published)) {
             return res.status(400).json({
                 message: 'Published debe ser true o false'
             });
@@ -69,41 +82,48 @@ async function createPost(req, res) {
         }
 
         const post = await postsService.createPost(
-            title, content, author_id, published
+            title.trim(),
+            content.trim(),
+            author_id,
+            published
         );
 
         res.status(201).json(post);
     } catch (error) {
-        res.status(500).json({
-            message: 'Error al crear publicacion'
-        });
+        next(error);
     }
 }
 
-async function updatePost(req, res) {
+async function updatePost(req, res, next) {
     try {
         const id = Number(req.params.id);
         const { title, content, author_id, published } = req.body || {};
 
-        if (!Number.isInteger(id) || id <= 0) {
+        if (!isValidId(id)) {
             return res.status(400).json({
                 message: 'ID invalido'
             });
         }
 
-        if (!title || !content || !author_id) {
+        if (!isValidText(title, 200)) {
             return res.status(400).json({
-                message: 'El titulo, contenido y autor son obligatorios'
+                message: 'El titulo es obligatorio y debe tener maximo 200 caracteres'
             });
         }
 
-        if (!Number.isInteger(author_id) || author_id <= 0) {
+        if (!isValidText(content)) {
+            return res.status(400).json({
+                message: 'El contenido es obligatorio'
+            });
+        }
+
+        if (!isValidId(author_id)) {
             return res.status(400).json({
                 message: 'ID del autor invalido'
             });
         }
 
-        if (typeof published !== 'boolean') {
+        if (!isValidBoolean(published)) {
             return res.status(400).json({
                 message: 'Published debe ser true o false'
             });
@@ -118,7 +138,11 @@ async function updatePost(req, res) {
         }
 
         const post = await postsService.updatePost(
-            id, title, content, author_id, published
+            id,
+            title.trim(),
+            content.trim(),
+            author_id,
+            published
         );
 
         if (!post) {
@@ -129,17 +153,15 @@ async function updatePost(req, res) {
 
         res.status(200).json(post);
     } catch (error) {
-        res.status(500).json({
-            message: 'Error al actualizar publicacion'
-        });
+        next(error);
     }
 }
 
-async function deletePost(req, res) {
+async function deletePost(req, res, next) {
     try {
         const id = Number(req.params.id);
 
-        if (!Number.isInteger(id) || id <= 0) {
+        if (!isValidId(id)) {
             return res.status(400).json({
                 message: 'ID invalido'
             });
@@ -155,17 +177,15 @@ async function deletePost(req, res) {
 
         res.status(204).send();
     } catch (error) {
-        res.status(500).json({
-            message: 'Error al eliminar publicacion'
-        });
+        next(error);
     }
 }
 
-async function getPostsByAuthor(req, res) {
+async function getPostsByAuthor(req, res, next) {
     try {
         const authorId = Number(req.params.authorId);
 
-        if (!Number.isInteger(authorId) || authorId <= 0) {
+        if (!isValidId(authorId)) {
             return res.status(400).json({
                 message: 'ID del autor invalido'
             });
@@ -183,9 +203,7 @@ async function getPostsByAuthor(req, res) {
 
         res.status(200).json(posts);
     } catch (error) {
-        res.status(500).json({
-            message: 'Error al consultar publicaciones por autor'
-        });
+        next(error);
     }
 }
 

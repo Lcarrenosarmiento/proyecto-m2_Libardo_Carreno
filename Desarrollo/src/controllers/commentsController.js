@@ -2,34 +2,37 @@ const commentsService = require('../services/commentsService');
 const authorsService = require('../services/authorsService');
 const postsService = require('../services/postsService');
 
-async function getComments(req, res) {
+const {
+    isValidId,
+    isValidText
+} = require('../utils/validators');
+
+async function getComments(req, res, next) {
     try {
         const comments = await commentsService.getComments();
         res.status(200).json(comments);
     } catch (error) {
-        res.status(500).json({
-            message: 'Error al consultar comentarios'
-        });
+        next(error);
     }
 }
 
-async function createComment(req, res) {
+async function createComment(req, res, next) {
     try {
         const { content, post_id, author_id } = req.body || {};
 
-        if (!content || !post_id || !author_id) {
+        if (!isValidText(content)) {
             return res.status(400).json({
-                message: 'El contenido, la publicacion y el autor son obligatorios'
+                message: 'El contenido es obligatorio'
             });
         }
 
-        if (!Number.isInteger(post_id) || post_id <= 0) {
+        if (!isValidId(post_id)) {
             return res.status(400).json({
                 message: 'ID de la publicacion invalido'
             });
         }
 
-        if (!Number.isInteger(author_id) || author_id <= 0) {
+        if (!isValidId(author_id)) {
             return res.status(400).json({
                 message: 'ID del autor invalido'
             });
@@ -52,15 +55,14 @@ async function createComment(req, res) {
         }
 
         const comment = await commentsService.createComment(
-            content, post_id, author_id
+            content.trim(),
+            post_id,
+            author_id
         );
 
         res.status(201).json(comment);
-
     } catch (error) {
-        res.status(500).json({
-            message: 'Error al crear comentario'
-        });
+        next(error);
     }
 }
 
