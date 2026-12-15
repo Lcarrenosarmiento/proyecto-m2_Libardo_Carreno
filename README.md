@@ -184,3 +184,54 @@ existencia de autores y publicaciones.
 ### 17. Creación de comentarios en Postman
 
 ![Crear comentario](Documentacion/17_Postman_Crear_Comentario.png)
+
+## Validaciones y manejo de errores
+
+Se implementaron funciones de validacion reutilizables en el archivo
+`src/utils/validators.js`, con el fin de verificar los datos recibidos
+antes de realizar operaciones en la base de datos.
+
+Las validaciones implementadas son:
+
+- Identificadores enteros positivos.
+- Campos de texto obligatorios y longitud maxima.
+- Formato de correo electronico.
+- Tipos de datos booleanos.
+- Existencia de autores y publicaciones relacionadas.
+
+Tambien se implemento un middleware para centralizar el manejo
+de errores en el archivo `src/middlewares/error.js`.
+
+### Codigos de respuesta HTTP
+
+| Codigo | Descripcion |
+|--------|-------------|
+| 200 | Solicitud exitosa |
+| 201 | Registro creado correctamente |
+| 204 | Registro eliminado correctamente |
+| 400 | Datos invalidos o JSON incorrecto |
+| 404 | Recurso no encontrado |
+| 409 | Correo electronico duplicado |
+| 500 | Error interno del servidor |
+
+### Evidencias de validaciones
+
+#### Validacion de correo electronico
+
+![Validacion de correo](Documentacion/18_Postman_Validacion_Correo.png)
+
+#### Correo electronico duplicado
+
+![Correo duplicado](Documentacion/19_Postman_Error_Correo_Duplicado.png)
+
+#### Manejo de JSON invalido
+
+![JSON invalido](Documentacion/20_Postman_Error_JSON_Invalido.png)
+
+#### Validacion de publicaciones
+
+![Validacion de publicaciones](Documentacion/21_Postman_Validacion_Publicacion.png)
+
+#### Validacion de comentarios
+
+![Validacion de comentarios](Documentacion/22_Postman_Validacion_Comentario.png)
