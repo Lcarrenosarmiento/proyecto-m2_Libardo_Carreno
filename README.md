@@ -95,11 +95,31 @@ las operaciones del CRUD, los campos obligatorios, los
 identificadores inválidos, los autores inexistentes y
 el estado de publicación.
 
+## Gestión de comentarios
+
+Se implementaron las operaciones de consulta y creación
+de comentarios, utilizando la estructura de rutas,
+controladores y servicios.
+
+| Método | Endpoint | Descripción |
+|---|---|---|
+| GET | /comments | Listar comentarios |
+| POST | /comments | Crear un comentario |
+
+Se utilizaron consultas parametrizadas y consultas
+INNER JOIN para obtener los comentarios junto con
+el nombre del autor y el título de la publicación.
+
+Las pruebas se realizaron mediante Postman, verificando
+la creación y consulta de comentarios, los campos
+obligatorios, los identificadores inválidos y la
+existencia de autores y publicaciones.
+
 ## Evidencias
 
 ### Verificación del entorno
 
-![Entorno](Documentacion/01_Verificacion_entorno.png)
+![Entorno](Documentacion/01_verificacion_entorno.png)
 
 ### Creación de tablas
 
@@ -156,3 +176,11 @@ el estado de publicación.
 ### Consultar publicaciones por autor
 
 ![Publicaciones por autor](Documentacion/15_Postman_Publicaciones_Por_Autor.png)
+
+### 16. Consulta de comentarios en Postman
+
+![Listar comentarios](Documentacion/16_Postman_Listar_Comentarios.png)
+
+### 17. Creación de comentarios en Postman
+
+![Crear comentario](Documentacion/17_Postman_Crear_Comentario.png)
