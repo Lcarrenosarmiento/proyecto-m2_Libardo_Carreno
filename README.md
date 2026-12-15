@@ -71,6 +71,30 @@ Las pruebas se realizaron mediante Postman, verificando las operaciones del CRUD
 
 Las consultas a PostgreSQL se realizan mediante parámetros para prevenir la inyección SQL.
 
+## CRUD de publicaciones
+
+Se implementaron las operaciones de creación, consulta,
+actualización y eliminación de publicaciones, manteniendo
+la estructura de rutas, controladores y servicios.
+
+| Método | Endpoint | Descripción |
+|---|---|---|
+| GET | /posts | Listar publicaciones |
+| GET | /posts/:id | Consultar una publicación |
+| POST | /posts | Crear una publicación |
+| PUT | /posts/:id | Actualizar una publicación |
+| DELETE | /posts/:id | Eliminar una publicación |
+| GET | /posts/author/:authorId | Consultar publicaciones por autor |
+
+Se utilizaron consultas parametrizadas para realizar las
+operaciones en PostgreSQL y una consulta INNER JOIN para
+obtener las publicaciones junto con el nombre del autor.
+
+Las pruebas se realizaron mediante Postman, verificando
+las operaciones del CRUD, los campos obligatorios, los
+identificadores inválidos, los autores inexistentes y
+el estado de publicación.
+
 ## Evidencias
 
 ### Verificación del entorno
@@ -112,3 +136,23 @@ Las consultas a PostgreSQL se realizan mediante parámetros para prevenir la iny
 ### Eliminar autor en Postman
 
 ![Eliminar autor](Documentacion/10_Postman_Eliminar_Autor.png)
+
+### Listar publicaciones en Postman
+
+![Listar publicaciones](Documentacion/11_Postman_Listar_Publicaciones.png)
+
+### Crear publicación en Postman
+
+![Crear publicación](Documentacion/12_Postman_Crear_Publicacion.png)
+
+### Actualizar publicación en Postman
+
+![Actualizar publicación](Documentacion/13_Postman_Actualizar_Publicacion.png)
+
+### Eliminar publicación en Postman
+
+![Eliminar publicación](Documentacion/14_Postman_Eliminar_Publicacion.png)
+
+### Consultar publicaciones por autor
+
+![Publicaciones por autor](Documentacion/15_Postman_Publicaciones_Por_Autor.png)
