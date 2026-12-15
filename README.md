@@ -55,6 +55,21 @@ Para comprobar la conexión:
 ```bash
 node src/db/test-connection.js
 ```
+## CRUD de autores
+
+Se implementaron las operaciones de creación, consulta, actualización y eliminación de autores, utilizando una estructura organizada en rutas, controladores y servicios.
+
+| Método | Endpoint | Descripción |
+|---|---|---|
+| GET | /authors | Listar autores |
+| GET | /authors/:id | Consultar un autor |
+| POST | /authors | Crear un autor |
+| PUT | /authors/:id | Actualizar un autor |
+| DELETE | /authors/:id | Eliminar un autor |
+
+Las pruebas se realizaron mediante Postman, verificando las operaciones del CRUD y las respuestas correspondientes a registros inexistentes, identificadores inválidos, campos obligatorios y correos duplicados.
+
+Las consultas a PostgreSQL se realizan mediante parámetros para prevenir la inyección SQL.
 
 ## Evidencias
 
@@ -81,3 +96,19 @@ node src/db/test-connection.js
 ### Conexión con PostgreSQL
 
 ![PostgreSQL](Documentacion/06_Conexion_PostgreSQL.png)
+
+### Listar autores en Postman
+
+![Listar autores](Documentacion/07_Postman_Listar_Autores.png)
+
+### Crear autor en Postman
+
+![Crear autor](Documentacion/08_Postman_Crear_Autor.png)
+
+### Actualizar autor en Postman
+
+![Actualizar autor](Documentacion/09_Postman_Actualizar_Autor.png)
+
+### Eliminar autor en Postman
+
+![Eliminar autor](Documentacion/10_Postman_Eliminar_Autor.png)

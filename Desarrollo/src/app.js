@@ -1,5 +1,5 @@
 const express = require('express');
-const pool = require('./db/config');
+const authorsRoutes = require('./routes/authorsRoutes');
 
 const app = express();
 
@@ -9,13 +9,6 @@ app.get('/', (req, res) => {
     res.json({ message: 'Bienvenido a MiniBlog' });
 });
 
-app.get('/authors', async (req, res) => {
-    try {
-        const result = await pool.query('SELECT * FROM authors');
-        res.json(result.rows);
-    } catch (error) {
-        res.status(500).json({ message: 'Error al consultar autores' });
-    }
-});
+app.use('/authors', authorsRoutes);
 
 module.exports = app;
