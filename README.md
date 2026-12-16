@@ -235,3 +235,66 @@ de errores en el archivo `src/middlewares/error.js`.
 #### Validacion de comentarios
 
 ![Validacion de comentarios](Documentacion/22_Postman_Validacion_Comentario.png)
+
+## Pruebas automatizadas
+
+Se implementaron pruebas unitarias con Vitest y pruebas de
+integracion con Supertest para verificar el funcionamiento
+de las validaciones y los endpoints de la API.
+
+### Base de datos de pruebas
+
+Para evitar modificaciones en la base de datos principal,
+se creo una base de datos independiente llamada
+`miniblog_pruebas`.
+
+Para configurar el entorno de pruebas:
+
+1. Crear la base de datos `miniblog_pruebas` en PostgreSQL.
+2. Ejecutar el script `src/db/setup.sql` en esta base de datos.
+3. Crear el archivo `.env.test` dentro de la carpeta Desarrollo.
+4. Configurar las variables de conexion correspondientes,
+   utilizando `DB_NAME=miniblog_pruebas`.
+
+Las pruebas verifican el nombre de la base de datos antes
+de eliminar registros. Al finalizar, se eliminan los datos
+temporales y se cierra la conexion con PostgreSQL.
+
+### Ejecucion de las pruebas
+
+Desde la carpeta Desarrollo, ejecutar:
+
+    npm install
+    npm test
+
+### Resultados obtenidos
+
+| Tipo de prueba | Cantidad | Resultado |
+|----------------|----------|-----------|
+| Pruebas unitarias | 9 | Exitosas |
+| Pruebas de integracion | 13 | Exitosas |
+| Total | 22 | Exitosas |
+
+Las pruebas unitarias verifican identificadores, textos,
+correos electronicos y valores booleanos.
+
+Las pruebas de integracion verifican operaciones de consulta
+y creacion de autores, publicaciones y comentarios, asi como
+el manejo de solicitudes invalidas y errores.
+
+Las operaciones de actualizacion y eliminacion fueron
+verificadas manualmente mediante Postman.
+
+### Evidencias de pruebas automatizadas
+
+#### Pruebas unitarias con Vitest
+
+![Pruebas unitarias](Documentacion/23_Pruebas_Unitarias_Vitest.png)
+
+#### Pruebas de integracion con Supertest
+
+![Pruebas de integracion](Documentacion/24_Pruebas_Integracion_Supertest.png)
+
+#### Verificacion de la base de datos de pruebas
+
+![Base de datos de pruebas](Documentacion/25_Verificacion_Base_Datos_Pruebas.png)
