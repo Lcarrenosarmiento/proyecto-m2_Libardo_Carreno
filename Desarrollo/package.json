@@ -3,23 +3,22 @@
   "version": "1.0.0",
   "description": "API REST para la gestión de autores, publicaciones y comentarios.",
   "main": "src/index.js",
-
- "scripts": {
+  "scripts": {
     "start": "node src/index.js",
     "dev": "node --watch src/index.js",
     "test": "vitest run",
     "test:watch": "vitest"
   },
-
   "author": "Libardo Carreño",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
-    "pg": "^8.23.1"
+    "pg": "^8.23.1",
+    "swagger-ui-express": "^5.0.1",
+    "yamljs": "^0.3.0"
   },
-
   "devDependencies": {
     "supertest": "^7.3.2",
     "vitest": "^5.1.2"

@@ -298,3 +298,52 @@ verificadas manualmente mediante Postman.
 #### Verificacion de la base de datos de pruebas
 
 ![Base de datos de pruebas](Documentacion/25_Verificacion_Base_Datos_Pruebas.png)
+
+## Documentacion de la API con Swagger
+
+Se implemento la documentacion de la API utilizando OpenAPI 3.0.3,
+Swagger UI y YAMLJS.
+
+La documentacion permite consultar los endpoints, conocer los datos
+requeridos y ejecutar solicitudes desde el navegador.
+
+Para acceder a Swagger, se debe iniciar el servidor con:
+
+npm run dev
+
+Luego ingresar a:
+
+http://localhost:3000/api-docs
+
+### Endpoints documentados
+
+| Modulo | Cantidad de endpoints |
+|---|---:|
+| Autores | 5 |
+| Publicaciones | 6 |
+| Comentarios | 2 |
+| Total | 13 |
+
+### Pruebas realizadas desde Swagger
+
+| Prueba | Codigo esperado | Resultado |
+|---|---|---|
+| Listar autores | 200 | Correcto |
+| Listar publicaciones | 200 | Correcto |
+| Listar comentarios | 200 | Correcto |
+| Consultar autor por ID | 200 | Correcto |
+| Consultar autor inexistente | 404 | Correcto |
+
+### Evidencias
+
+**Documentacion de los endpoints en Swagger**
+
+![Documentacion Swagger](Documentacion/26_Documentacion_Swagger.png)
+
+**Consulta exitosa desde Swagger**
+
+![Consulta exitosa](Documentacion/27_Swagger_Consulta_Exitosa.png)
+
+**Verificacion del manejo de errores**
+
+![Manejo de errores](Documentacion/28_Swagger_Manejo_Errores.png)
