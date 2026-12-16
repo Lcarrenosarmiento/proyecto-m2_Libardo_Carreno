@@ -6,6 +6,15 @@ Proyecto Integrador - Nivel 2
 
 API REST para la gestión de autores, publicaciones y comentarios, utilizando Node.js, Express y PostgreSQL.
 
+
+## Acceso al proyecto en Railway
+
+La API MiniBlog se encuentra desplegada en Railway y puede consultarse mediante los siguientes enlaces:
+
+- [Acceder a la API MiniBlog](https://proyecto-m2libardocarreno-production.up.railway.app)
+- [Acceder a la documentacion Swagger](https://proyecto-m2libardocarreno-production.up.railway.app/api-docs)
+
+
 ## Herramientas de desarrollo
 
 - Visual Studio Code
@@ -347,3 +356,49 @@ http://localhost:3000/api-docs
 **Verificacion del manejo de errores**
 
 ![Manejo de errores](Documentacion/28_Swagger_Manejo_Errores.png)
+
+
+## Despliegue en Railway
+
+Se realizo el despliegue de la API MiniBlog en Railway, utilizando el repositorio de GitHub y una base de datos PostgreSQL.
+
+Para el despliegue se realizaron las siguientes actividades:
+
+- Creacion de la base de datos PostgreSQL en Railway.
+- Ejecucion de los scripts setup.sql y seed.sql.
+- Configuracion de la conexion mediante la variable DATABASE_URL.
+- Configuracion del directorio Desarrollo y del comando npm start.
+- Despliegue de la API desde la rama main de GitHub.
+- Verificacion del funcionamiento de los endpoints y Swagger.
+
+### Evidencias del despliegue
+
+**Base de datos PostgreSQL en Railway**
+
+![Base de datos Railway](Documentacion/29_Base_Datos_Railway.png)
+
+**Servidor Express en Railway**
+
+![Servidor Express Railway](Documentacion/30_Servidor_Express_Railway.png)
+
+**Consulta de autores**
+
+![Autores Railway](Documentacion/31_Consulta_Autores_Railway.png)
+
+**Consulta de publicaciones**
+
+![Publicaciones Railway](Documentacion/32_Consulta_Publicaciones_Railway.png)
+
+**Consulta de comentarios**
+
+![Comentarios Railway](Documentacion/33_Consulta_Comentarios_Railway.png)
+
+**Documentacion Swagger en Railway**
+
+![Swagger Railway](Documentacion/34_Swagger_Railway.png)
+
+### Consideraciones
+
+El proyecto tiene fines academicos y no cuenta con autenticacion de usuarios. La disponibilidad del despliegue depende del periodo de prueba y los creditos disponibles en Railway.
+
+Durante la revision de dependencias con npm audit se identificaron dos vulnerabilidades moderadas asociadas a las dependencias de yamljs. Se mantuvo esta libreria para conservar la compatibilidad con la documentacion Swagger. Las vulnerabilidades quedan pendientes de solucion.
